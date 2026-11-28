@@ -19,6 +19,7 @@ function PreviewSurface({
       fill
       sizes={sizes}
       className="project-preview-image"
+      data-preview-src={preview.src}
     />
   ) : (
     <div className="project-preview-placeholder" aria-hidden="true">
@@ -72,8 +73,8 @@ export function ProjectPreviewStack({
       {cards.map((preview, index) => (
         <div
           className="project-preview-card"
-          data-preview-position={
-            index === 0 ? 'left' : index === 1 ? 'center' : 'right'
+          data-preview-depth={
+            index === selectedFrontIndex ? 0 : index < selectedFrontIndex ? index + 1 : index
           }
           data-preview-front={index === selectedFrontIndex ? 'true' : undefined}
           key={`${preview?.src ?? 'placeholder'}-${index}`}

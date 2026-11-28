@@ -2083,14 +2083,11 @@ body:has(.hero) .hero ~ .section .section-heading {
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 230px;
-  height: 100%;
+  min-height: 270px;
+  height: 270px;
   align-items: center;
   justify-content: center;
   perspective: 900px;
-}
-#selected-work .project-preview-stack {
-  transform: translateY(18px);
 }
 .project-preview-companion {
   position: absolute;
@@ -2243,7 +2240,7 @@ body:has(.hero) .hero ~ .section .section-heading {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 68%;
+  width: 82%;
   height: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -2252,29 +2249,26 @@ body:has(.hero) .hero ~ .section .section-heading {
   background: linear-gradient(rgb(255 255 255 / 9%), transparent 72%);
   box-shadow: 0 20px 25px rgb(0 0 0 / 24%);
   backdrop-filter: blur(10px);
-  transform: translate(calc(-50% + var(--preview-offset, 0%)), calc(-50% + var(--preview-y, 0%))) rotate(var(--preview-rotation, 0deg)) scale(var(--preview-scale, 1));
+  transform: translate(-50%, calc(-50% + var(--preview-y, 0%))) scale(var(--preview-scale, 1));
   transition:
     transform var(--project-preview-expand-duration) cubic-bezier(0.22, 1, 0.36, 1),
     width var(--project-preview-expand-duration) cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow var(--project-preview-expand-duration) cubic-bezier(0.22, 1, 0.36, 1),
     opacity var(--project-preview-fade-duration) ease;
 }
-.project-preview-card[data-preview-position='left'] {
-  --preview-offset: -27%;
-  --preview-y: 3%;
-  --preview-rotation: -12deg;
+.project-preview-card[data-preview-depth='2'] {
+  --preview-y: 16%;
+  --preview-scale: 0.92;
   z-index: 1;
 }
-.project-preview-card[data-preview-position='center'] {
-  --preview-offset: 2%;
-  --preview-y: -3%;
-  --preview-rotation: -4deg;
+.project-preview-card[data-preview-depth='1'] {
+  --preview-y: 8%;
+  --preview-scale: 0.96;
   z-index: 2;
 }
-.project-preview-card[data-preview-position='right'] {
-  --preview-offset: 28%;
-  --preview-y: 3%;
-  --preview-rotation: 14deg;
+.project-preview-card[data-preview-depth='0'] {
+  --preview-y: 0%;
+  --preview-scale: 1;
   z-index: 3;
 }
 .project-preview-card[data-preview-front='true'] {
@@ -2282,6 +2276,9 @@ body:has(.hero) .hero ~ .section .section-heading {
 }
 .project-art .project-preview-image {
   object-fit: contain;
+}
+.project-art .project-preview-image[data-preview-src='/images/seed5.png'] {
+  object-fit: cover;
 }
 .project-preview-card::after,
 .project-preview-marquee-card::after {
@@ -2365,27 +2362,26 @@ body:has(.hero) .hero ~ .section .section-heading {
   z-index: 0;
   display: flex;
   width: 100%;
-  height: 600%;
+  height: auto;
   flex-direction: column;
-}
-.project-preview-marquee-track[data-preview-count='5'] {
-  height: 1000%;
 }
 .project-preview-marquee-set {
   display: flex;
-  flex: 0 0 50%;
+  flex: 0 0 auto;
   min-height: 0;
   flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
 }
 .project-preview-marquee-slot {
   display: grid;
-  flex: 1 0 0;
-  min-height: 0;
+  flex: 0 0 auto;
+  min-height: auto;
   place-items: center;
 }
 .project-preview-marquee-card {
   position: relative;
-  width: 82%;
+  width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -2405,8 +2401,7 @@ body:has(.hero) .hero ~ .section .section-heading {
 }
 @media (hover: hover) and (pointer: fine) {
   .project-preview-stack:hover .project-preview-card {
-    --preview-rotation: 0deg;
-    --preview-offset: 0%;
+    --preview-y: 0%;
     box-shadow: 0 22px 30px rgb(0 0 0 / 28%);
   }
   .project-preview-stack:hover .project-preview-card:not([data-preview-front='true']) {
@@ -2414,19 +2409,10 @@ body:has(.hero) .hero ~ .section .section-heading {
     opacity: 0;
   }
   .project-preview-stack:hover .project-preview-card[data-preview-front='true'] {
-    width: 82%;
-    --preview-offset: 0%;
-    --preview-rotation: 0deg;
+    width: 100%;
     opacity: 0;
     /* Keep the top card visible until its moving counterpart starts fading in. */
     transition-delay: 0ms, 0ms, 0ms, var(--project-preview-handoff-delay);
-  }
-  .projects-list .project-preview-stack:hover .project-preview-card {
-    --preview-offset: 0%;
-    --preview-rotation: 0deg;
-  }
-  .projects-list .project-preview-stack:hover .project-preview-card[data-preview-front='true'] {
-    width: 100%;
   }
   .project-preview-stack:hover .project-preview-marquee {
     opacity: 1;
@@ -2752,13 +2738,6 @@ body:has(.hero) .hero ~ .section .section-heading {
   overflow: visible;
   transform: none;
 }
-.projects-list .project-preview-stack {
-  min-height: 270px;
-  height: 270px;
-}
-.projects-list .project-preview-marquee-card {
-  width: 100%;
-}
 .projects-list .project-preview-card:has(.project-preview-image),
 .projects-list .project-preview-marquee-card:has(.project-preview-image) {
   aspect-ratio: 21 / 10;
@@ -2773,18 +2752,6 @@ body:has(.hero) .hero ~ .section .section-heading {
 }
 .projects-list .project-row[data-project='ikonek-176b'] .project-preview-image {
   object-fit: fill;
-}
-.projects-list .project-preview-marquee-track {
-  height: auto;
-}
-.projects-list .project-preview-marquee-set {
-  flex: 0 0 auto;
-  gap: 8px;
-  padding-bottom: 8px;
-}
-.projects-list .project-preview-marquee-slot {
-  flex: 0 0 auto;
-  min-height: auto;
 }
 .projects-list .project-row:first-child {
   border-top: 0;
@@ -3631,9 +3598,6 @@ body:has(.hero) .hero ~ .section .section-heading {
   .project-row-content-right .project-art {
     grid-row: 1;
   }
-  #selected-work .project-preview-stack {
-    transform: translateY(12px);
-  }
   .project-art {
     grid-column: 2;
     min-height: 110px;
@@ -3720,32 +3684,10 @@ body:has(.hero) .hero ~ .section .section-heading {
     min-height: 270px;
     transform: none;
   }
-  .projects-list .project-preview-stack {
-    min-height: 270px;
-    height: 270px;
-  }
-  .project-preview-card {
-    width: 68%;
-  }
-  .project-preview-card[data-preview-position='left'] {
-    --preview-offset: -27%;
-    --preview-y: 3%;
-    --preview-rotation: -9deg;
-  }
-  .project-preview-card[data-preview-position='center'] {
-    --preview-offset: 2%;
-    --preview-y: -3%;
-    --preview-rotation: -4deg;
-  }
-  .project-preview-card[data-preview-position='right'] {
-    --preview-offset: 27%;
-    --preview-y: 3%;
-    --preview-rotation: 9deg;
-  }
-  .projects-list .project-preview-marquee-card {
+  .project-preview-marquee-card {
     width: min(96%, 408px);
   }
-  .projects-list .project-preview-stack:hover .project-preview-card[data-preview-front='true'] {
+  .project-preview-stack:hover .project-preview-card[data-preview-front='true'] {
     width: min(96%, 408px);
   }
 }
